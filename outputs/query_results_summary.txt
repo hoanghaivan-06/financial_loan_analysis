@@ -1,0 +1,107 @@
+-- q1: số liệu tổng quan
+ total_loans  total_funded_M  total_received_M  bad_loans  bad_loan_rate_all_pct  bad_loan_rate_closed_pct  avg_int_rate_pct  avg_dti
+       39717          434.81             482.7       5627                  14.17                     14.59             12.02    13.32
+
+-- q2: nợ xấu theo grade
+grade        risk_group  total_loans  funded_M  avg_int_rate_pct  bad_loan_rate_pct
+    A    Low Risk (A-B)        10085     84.74              7.34               5.97
+    B    Low Risk (A-B)        12020    130.55             11.02              11.86
+    C Medium Risk (C-D)         8098     87.29             13.55              16.63
+    D Medium Risk (C-D)         5307     64.05             15.72              21.07
+    E   High Risk (E-G)         2842     43.35             17.71              25.16
+    F   High Risk (E-G)         1049     18.56             19.75              30.41
+    G   High Risk (E-G)          316      6.27             21.40              31.96
+
+-- q3: so sánh kỳ hạn 36 và 60 tháng
+ term_months  total_loans  funded_M  avg_int_rate_pct  bad_loan_rate_pct
+          36        29096    275.51             11.00              11.09
+          60        10621    159.30             14.81              22.60
+
+-- q4: mục đích vay
+           purpose  total_loans  share_of_loans_pct  funded_M  bad_loan_rate_pct
+    small_business         1828                4.60     23.79              25.98
+  renewable_energy          103                0.26      0.88              18.45
+       educational          325                0.82      2.17              17.23
+             other         3993               10.05     31.52              15.85
+            moving          583                1.47      3.79              15.78
+             house          381                0.96      4.84              15.49
+           medical          693                1.74      5.62              15.30
+debt_consolidation        18641               46.93    230.94              14.84
+          vacation          381                0.96      2.05              13.91
+  home_improvement         2976                7.49     33.39              11.66
+       credit_card         5130               12.92     58.75              10.57
+               car         1549                3.90     10.40              10.33
+    major_purchase         2187                5.51     17.43              10.15
+           wedding          947                2.38      9.24              10.14
+
+-- q5: tăng trưởng giải ngân theo tháng trong năm 2011 (mom)
+year_month  total_loans  funded_M  prev_month_funded_M  mom_growth_pct  bad_loan_rate_pct
+   2011-01         1380     14.82                  NaN             NaN              13.48
+   2011-02         1297     14.59                14.82           -1.55              12.95
+   2011-03         1443     16.47                14.59           12.89              14.35
+   2011-04         1562     17.50                16.47            6.25              14.15
+   2011-05         1689     18.29                17.50            4.51              17.11
+   2011-06         1827     19.89                18.29            8.75              14.61
+   2011-07         1870     20.50                19.89            3.07              14.87
+   2011-08         1928     22.92                20.50           11.80              13.85
+   2011-09         2063     24.88                22.92            8.55              14.88
+   2011-10         2114     27.39                24.88           10.09              14.57
+   2011-11         2223     28.11                27.39            2.63              15.07
+   2011-12         2260     30.90                28.11            9.93              18.72
+
+-- q6: nợ xấu theo nhóm thu nhập
+  income_tier  total_loans  funded_M  avg_dti  bad_loan_rate_pct
+ 1. Under 40K         9001     61.02    13.71              17.72
+ 2. 40K - 70K        15972    163.41    13.93              14.66
+3. 70K - 100K         8544    111.65    13.17              12.24
+ 4. Over 100K         6200     98.73    11.35              10.39
+
+-- q7: nợ xấu theo năm giải ngân
+ year  closed_loans  avg_int_rate_pct  bad_loan_rate_pct
+ 2007           251             10.32              17.93
+ 2008          1562             11.16              15.81
+ 2009          4716             12.19              12.60
+ 2010         11532             11.75              12.88
+ 2011         20516             12.06              15.87
+
+-- q8: nợ xấu theo dti
+  dti_band  closed_loans  bad_loan_rate_pct
+  1. <= 10         12935              12.61
+2. 10 - 15          9630              14.56
+3. 15 - 20          8811              15.76
+4. 20 - 25          6578              17.00
+   5. > 25           623              13.96
+
+-- q9: nợ xấu theo trạng thái xác minh thu nhập
+verification_status  closed_loans  avg_int_rate_pct  avg_loan_amnt  bad_loan_rate_pct
+       Not Verified         16694             11.17         8387.0              12.83
+    Source Verified          9677             12.01         9971.0              14.82
+           Verified         12206             12.91        15539.0              16.80
+
+-- q10: nợ xấu theo số tiền vay
+loan_size_band  closed_loans  bad_loan_rate_pct
+      1. <= 5K          9472              13.87
+   2. 5K - 10K         12802              12.83
+  3. 10K - 15K          7683              13.73
+  4. 15K - 20K          4349              17.27
+      5. > 20K          4271              20.25
+
+-- q11: người thiếu emp_length có nợ xấu cao hơn không
+ employment_info  closed_loans  bad_loan_rate_pct
+   Có emp_length         37544              14.38
+Thiếu emp_length          1033              22.07
+
+-- q12: tiền thu về so với tiền giải ngân, khoản tốt và khoản nợ xấu
+loan_group  closed_loans  funded_M  paid_back_M  paid_back_per_funded
+  Bad Loan          5627     66.14        38.48                 0.582
+ Good Loan         32950    349.88       419.31                 1.198
+
+-- q13: grade x kỳ hạn, tỷ lệ nợ xấu %
+grade  bad_rate_36m  bad_rate_60m  closed_loans
+    A           5.9           9.4         10045
+    B          10.6          18.8         11675
+    C          14.7          24.1          7834
+    D          18.0          29.0          5085
+    E          20.3          30.0          2663
+    F          26.5          34.4           976
+    G          37.5          32.9           299

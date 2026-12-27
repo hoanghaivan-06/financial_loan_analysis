@@ -1,0 +1,8 @@
+grade,grade_order,risk_group
+A,1,Low Risk (A-B)
+B,2,Low Risk (A-B)
+C,3,Medium Risk (C-D)
+D,4,Medium Risk (C-D)
+E,5,High Risk (E-G)
+F,6,High Risk (E-G)
+G,7,High Risk (E-G)

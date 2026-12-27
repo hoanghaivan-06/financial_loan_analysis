@@ -1,0 +1,4 @@
+__pycache__/
+*.py[cod]
+data/loan_reporting.db
+.DS_Store
